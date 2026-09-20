@@ -1,0 +1,8 @@
+{
+  "name": "Uncle K Confectionary",
+  "description": "Uncle K Confectionary – Premium fast food, desserts & beverages. Shawarma, burgers, smoothies, cocktails and more. Freshly Made, Deliciously Served.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

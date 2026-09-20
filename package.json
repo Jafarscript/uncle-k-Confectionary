@@ -1,0 +1,15 @@
+{
+  "name": "uncle-k-confectionary",
+  "version": "1.0.0",
+  "description": "Uncle K Confectionary – Premium fast food, desserts & beverages.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo \"Build complete\"",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
