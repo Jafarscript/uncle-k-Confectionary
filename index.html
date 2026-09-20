@@ -17,6 +17,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/cart.css" />
   </head>
   <body>
     <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
@@ -59,17 +60,23 @@
               >
             </li>
             <li>
-              <a href="#" onclick="showPage('contact')" class="nav-cta"
+              <button type="button" class="nav-cart-btn" onclick="window.cartManager ? window.cartManager.openDrawer() : null" aria-label="Open Cart">
+                <span>🛒 Cart</span>
+                <span class="cart-count-badge hidden">0</span>
+              </button>
+            </li>
+            <li>
+              <a href="#" onclick="showPage('menu')" class="nav-cta"
                 >Order Now</a
               >
             </li>
           </ul>
           <button
             class="nav-hamburger"
+            id="nav-hamburger"
             aria-label="Open menu"
-            onclick="
-              document.querySelector('.mobile-menu').classList.add('open')
-            "
+            aria-expanded="false"
+            onclick="toggleMobileMenu()"
           >
             <span></span><span></span><span></span>
           </button>
@@ -79,72 +86,97 @@
 
     <!-- Mobile Menu -->
     <div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
-      <button
-        class="mobile-close"
-        aria-label="Close menu"
-        onclick="
-          document.querySelector('.mobile-menu').classList.remove('open')
-        "
-      >
-        ✕
-      </button>
-      <a
-        href="#"
-        onclick="
-          showPage('home');
-          closeMobile();
-        "
-        >Home</a
-      >
-      <a
-        href="#"
-        onclick="
-          showPage('about');
-          closeMobile();
-        "
-        >About</a
-      >
-      <a
-        href="#"
-        onclick="
-          showPage('menu');
-          closeMobile();
-        "
-        >Menu</a
-      >
-      <a
-        href="#"
-        onclick="
-          showPage('catering');
-          closeMobile();
-        "
-        >Catering</a
-      >
-      <a
-        href="#"
-        onclick="
-          showPage('gallery');
-          closeMobile();
-        "
-        >Gallery</a
-      >
-      <a
-        href="#"
-        onclick="
-          showPage('contact');
-          closeMobile();
-        "
-        >Contact</a
-      >
-      <a
-        href="#"
-        onclick="
-          showPage('contact');
-          closeMobile();
-        "
-        style="color: var(--orange)"
-        >Order Now →</a
-      >
+      <div class="mobile-menu-topbar">
+        <span class="mobile-menu-logo">UNCLE K'S</span>
+        <button
+          type="button"
+          class="mobile-menu-close-btn"
+          aria-label="Close menu"
+          onclick="closeMobile()"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a
+          href="#"
+          onclick="
+            showPage('home');
+            closeMobile();
+          "
+          >Home</a
+        >
+        <a
+          href="#"
+          onclick="
+            showPage('about');
+            closeMobile();
+          "
+          >About</a
+        >
+        <a
+          href="#"
+          onclick="
+            showPage('menu');
+            closeMobile();
+          "
+          >Menu</a
+        >
+        <a
+          href="#"
+          onclick="
+            showPage('catering');
+            closeMobile();
+          "
+          >Catering</a
+        >
+        <a
+          href="#"
+          onclick="
+            showPage('gallery');
+            closeMobile();
+          "
+          >Gallery</a
+        >
+        <a
+          href="#"
+          onclick="
+            showPage('contact');
+            closeMobile();
+          "
+          >Contact</a
+        >
+        <a
+          href="#"
+          onclick="
+            if (window.cartManager) window.cartManager.openDrawer();
+            closeMobile();
+          "
+          class="mobile-cart-link"
+          ><span>🛒 View My Cart</span><span class="cart-count-badge hidden">0</span></a
+        >
+        <a
+          href="#"
+          onclick="
+            showPage('menu');
+            closeMobile();
+          "
+          style="color: var(--orange)"
+          >Order Online Menu →</a
+        >
+      </div>
     </div>
 
     <!-- ═══════════════════════════════ HOME PAGE ═══════════════════════════════ -->
@@ -740,6 +772,18 @@
 
       <div id="menu-page">
         <div class="container">
+          <div class="menu-search-wrapper">
+            <div class="menu-search-inner">
+              <span class="menu-search-icon">🔍</span>
+              <input
+                type="search"
+                id="menu-search-input"
+                class="menu-search-input"
+                placeholder="Search menu (e.g. Shawarma, Zobo, Burger, Parfait...)"
+                aria-label="Search food and drinks"
+              />
+            </div>
+          </div>
           <div class="menu-filters" role="group" aria-label="Menu filters">
             <button class="filter-btn active" onclick="filterMenu('all', this)">
               All Items
@@ -2242,6 +2286,116 @@
       <img id="lightbox-img" src="" alt="Gallery image" />
     </div>
 
+    <!-- Floating Cart Trigger Button -->
+    <button
+      id="floating-cart-btn"
+      class="floating-cart-btn"
+      type="button"
+      onclick="window.cartManager.openDrawer()"
+      aria-label="View Order Cart"
+    >
+      <div class="floating-cart-icon-wrap">
+        <span>🛒</span>
+        <span class="cart-count-badge hidden">0</span>
+      </div>
+      <span>View Cart</span>
+      <span class="floating-cart-total" style="background: rgba(0,0,0,0.2); padding: 4px 10px; border-radius: 50px; font-size: 13px;">₦0</span>
+    </button>
+
+    <!-- Cart Overlay & Slide Drawer -->
+    <div id="cart-overlay" class="cart-overlay" onclick="window.cartManager.closeDrawer()"></div>
+    <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Your Order Cart">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">
+          <span>🛒 Your Order</span>
+          <span class="cart-count-badge hidden">0</span>
+        </h3>
+        <button
+          type="button"
+          class="cart-drawer-close"
+          onclick="window.cartManager.closeDrawer()"
+          aria-label="Close cart drawer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="cart-drawer-body">
+        <div id="cart-drawer-empty" class="cart-drawer-empty">
+          <div class="cart-empty-icon">🍽️</div>
+          <h4 class="cart-empty-title">Your cart is empty</h4>
+          <p class="cart-empty-text">Browse our mouthwatering treats, customize your flavours, and order directly on WhatsApp.</p>
+          <button type="button" class="btn btn-primary" onclick="showPage('menu'); window.cartManager.closeDrawer();" style="padding: 10px 22px; font-size: 14px;">
+            Explore Menu
+          </button>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+
+      <div id="cart-drawer-footer" class="cart-drawer-footer" style="display: none;">
+        <!-- Order details form for WhatsApp generation -->
+        <div class="cart-checkout-fields">
+          <div class="checkout-delivery-toggle">
+            <label class="checkout-delivery-label">
+              <input type="radio" name="delivery_type" value="Delivery" checked />
+              🚚 Door Delivery
+            </label>
+            <label class="checkout-delivery-label">
+              <input type="radio" name="delivery_type" value="Pickup" />
+              🏪 Store Pickup
+            </label>
+          </div>
+          <div class="cart-field-row">
+            <input type="text" id="order-cust-name" class="cart-mini-input" placeholder="Your Name *" />
+            <input type="tel" id="order-cust-phone" class="cart-mini-input" placeholder="Phone / WhatsApp *" />
+          </div>
+          <div style="margin-bottom: 8px;">
+            <input type="text" id="order-cust-address" class="cart-mini-input" placeholder="Delivery Address / Area in Lagos" />
+          </div>
+          <div>
+            <input type="text" id="order-cust-notes" class="cart-mini-input" placeholder="Special instructions (e.g. Extra napkins)" />
+          </div>
+        </div>
+
+        <div class="cart-summary-line">
+          <span>Estimated Subtotal:</span>
+          <strong id="cart-subtotal-val" style="color: var(--charcoal);">₦0</strong>
+        </div>
+        <div class="cart-summary-line total">
+          <span>Estimated Total:</span>
+          <span id="cart-grandtotal-val">₦0</span>
+        </div>
+
+        <button
+          type="button"
+          class="cart-whatsapp-btn"
+          onclick="window.cartManager.dispatchWhatsAppOrder()"
+        >
+          <span>💬 Order via WhatsApp Now</span>
+        </button>
+        <p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+          Direct confirmation with Uncle K kitchen team via WhatsApp
+        </p>
+      </div>
+    </aside>
+
+    <!-- Item Customization Modal -->
+    <div id="item-modal" class="item-modal-overlay" role="dialog" aria-modal="true" aria-label="Item Customizer">
+      <div class="item-modal-dialog">
+        <button
+          type="button"
+          class="item-modal-close"
+          onclick="window.cartManager.closeCustomizer()"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+        <div id="item-modal-content" class="item-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Application scripts -->
     <script src="/js/main.js" defer></script>
+    <script type="module" src="/js/menu-renderer.js" defer></script>
   </body>
 </html>

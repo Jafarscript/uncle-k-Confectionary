@@ -28,12 +28,45 @@ function showPage(name) {
   initAnimations();
 }
 
+function toggleMobileMenu() {
+  const mobileMenu = document.querySelector(".mobile-menu");
+  const hamburger = document.querySelector(".nav-hamburger");
+  if (!mobileMenu) return;
+
+  const isOpen = mobileMenu.classList.contains("open");
+  if (isOpen) {
+    closeMobile();
+  } else {
+    mobileMenu.classList.add("open");
+    if (hamburger) {
+      hamburger.classList.add("active");
+      hamburger.setAttribute("aria-label", "Close menu");
+      hamburger.setAttribute("aria-expanded", "true");
+    }
+    document.body.style.overflow = "hidden";
+  }
+}
+
 function closeMobile() {
   const mobileMenu = document.querySelector(".mobile-menu");
+  const hamburger = document.querySelector(".nav-hamburger");
   if (mobileMenu) {
     mobileMenu.classList.remove("open");
   }
+  if (hamburger) {
+    hamburger.classList.remove("active");
+    hamburger.setAttribute("aria-label", "Open menu");
+    hamburger.setAttribute("aria-expanded", "false");
+  }
+  document.body.style.overflow = "";
 }
+
+// Global escape key to close mobile menu
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    closeMobile();
+  }
+});
 
 // ─── SCROLL HEADER ───
 window.addEventListener("scroll", function () {
