@@ -72,14 +72,14 @@ export function enhanceBestsellers() {
   const bestGrid = document.querySelector(".best-grid");
   if (!bestGrid) return;
 
-  // Best seller mapping to item ids
+  // Best seller mapping to item ids with updated prices
   const bestSellersList = [
-    { id: "shawarma", badge: "🔥 #1 Best Seller", name: "Chicken Shawarma", price: "₦3,500", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500&q=80" },
-    { id: "burgers", badge: "🔥 Top Pick", name: "Smash Burger", price: "₦4,200", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" },
-    { id: "chapman", badge: "🥤 Fan Favourite", name: "Chapman", price: "₦2,000", img: "/src/assets/images/chapman_drink_1789881319818.jpg" },
-    { id: "stir-fried-noodles", badge: "🍜 Chef's Choice", name: "Stir-Fried Noodles", price: "₦3,200", img: "/src/assets/images/stir_fried_noodles_1789881459492.jpg" },
-    { id: "smoothies", badge: "🌴 Tropical Fave", name: "Tropical Smoothie", price: "₦2,500", img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&q=80" },
-    { id: "ice-cream", badge: "🍦 Sweet Treat", name: "Signature Ice Cream", price: "₦2,000", img: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=500&q=80" }
+    { id: "shawarma", badge: "🔥 #1 Best Seller", name: "Shawarma Double Sausage", price: "₦3,000", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500&q=80" },
+    { id: "burgers", badge: "🔥 Top Pick", name: "Burger", price: "₦5,000", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" },
+    { id: "chicken-chips", badge: "🍗 Customer Fave", name: "Crispy Chicken & Chips", price: "₦5,500", img: "/src/assets/images/crispy_chicken_chips_1789881396797.jpg" },
+    { id: "stir-fried-noodles", badge: "🍜 Chef's Choice", name: "Stir-Fried Noodles with Chicken", price: "₦5,500", img: "/src/assets/images/stir_fried_noodles_1789881459492.jpg" },
+    { id: "smoothies", badge: "🌴 Tropical Fave", name: "Smoothie", price: "₦3,500", img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&q=80" },
+    { id: "ice-cream", badge: "🍦 Sweet Treat", name: "Ice Cream", price: "₦1,000", img: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=500&q=80" }
   ];
 
   bestGrid.innerHTML = bestSellersList.map((item) => `

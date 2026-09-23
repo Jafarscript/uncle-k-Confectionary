@@ -77,12 +77,49 @@ window.addEventListener("scroll", function () {
 });
 
 // ─── GSAP SCROLL ANIMATIONS ───
+let heroTween = null;
+
+function playHeroAnimation() {
+  if (typeof gsap === "undefined") return;
+  const heroItems = document.querySelectorAll("#hero .hero-content > *");
+  if (!heroItems || heroItems.length === 0) return;
+
+  // Kill existing hero tween and reset items immediately to clean starting state
+  if (heroTween) {
+    heroTween.kill();
+  }
+  gsap.killTweensOf(heroItems);
+
+  // Set initial visible state first so it never gets stuck or invisible
+  gsap.set(heroItems, { opacity: 1, y: 0 });
+
+  // Only animate if page-home is actually active
+  const homePage = document.getElementById("page-home");
+  if (homePage && homePage.classList.contains("active")) {
+    heroTween = gsap.fromTo(
+      heroItems,
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power2.out",
+        delay: 0.1,
+        overwrite: "auto",
+        clearProps: "opacity,transform",
+      }
+    );
+  }
+}
+
 function initAnimations() {
   if (typeof gsap === "undefined") return;
   if (typeof ScrollTrigger !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
   }
 
+  // Animate scroll fade-ups
   document.querySelectorAll(".fade-up").forEach((el) => {
     if (typeof ScrollTrigger !== "undefined") {
       ScrollTrigger.create({
@@ -107,15 +144,7 @@ function initAnimations() {
     }
   });
 
-  gsap.from(".hero-content > *", {
-    opacity: 0,
-    y: 40,
-    duration: 0.9,
-    stagger: 0.15,
-    ease: "power3.out",
-    delay: 0.2,
-    overwrite: "auto",
-  });
+  playHeroAnimation();
 }
 
 window.addEventListener("load", initAnimations);
@@ -172,17 +201,71 @@ function toggleFaq(btn) {
 function openLightbox(el) {
   const img = el.querySelector("img");
   const lightboxImg = document.getElementById("lightbox-img");
+  const videoWrap = document.getElementById("lightbox-video-container");
+  const videoEl = document.getElementById("lightbox-video");
   const lightbox = document.getElementById("lightbox");
   if (!img || !lightboxImg || !lightbox) return;
 
+  // Hide video, show image
+  if (videoEl) {
+    videoEl.pause();
+    videoEl.currentTime = 0;
+  }
+  if (videoWrap) videoWrap.style.display = "none";
+
   lightboxImg.src = img.src;
   lightboxImg.alt = img.alt || "Gallery image";
+  lightboxImg.style.display = "block";
+
   lightbox.classList.add("open");
   document.body.style.overflow = "hidden";
 }
 
+function openVideoLightbox(el) {
+  const videoUrl = el.getAttribute("data-video");
+  const videoTitle = el.getAttribute("data-title") || "Uncle K Reel";
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const videoWrap = document.getElementById("lightbox-video-container");
+  const videoEl = document.getElementById("lightbox-video");
+  const caption = document.getElementById("lightbox-video-caption");
+
+  if (!lightbox || !videoWrap || !videoEl) return;
+
+  // Hide static image, show video player
+  if (lightboxImg) lightboxImg.style.display = "none";
+  videoWrap.style.display = "block";
+
+  if (caption) caption.textContent = videoTitle;
+
+  videoEl.src = videoUrl;
+  videoEl.load();
+
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  videoEl.play().catch(() => {
+    // Autoplay policy fallback: user can tap play button
+  });
+}
+
 function closeLightbox() {
   const lightbox = document.getElementById("lightbox");
+  const videoEl = document.getElementById("lightbox-video");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const videoWrap = document.getElementById("lightbox-video-container");
+
+  if (videoEl) {
+    videoEl.pause();
+    videoEl.removeAttribute("src");
+    videoEl.load();
+  }
+  if (videoWrap) videoWrap.style.display = "none";
+  if (lightboxImg) {
+    lightboxImg.style.display = "none";
+    lightboxImg.src = "";
+  }
+
   if (lightbox) {
     lightbox.classList.remove("open");
   }
@@ -193,7 +276,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const lightbox = document.getElementById("lightbox");
   if (lightbox) {
     lightbox.addEventListener("click", function (e) {
-      if (e.target === this) closeLightbox();
+      if (e.target === this || e.target.classList.contains("lightbox-content-wrap")) {
+        closeLightbox();
+      }
     });
   }
 });
@@ -224,5 +309,6 @@ window.filterMenu = filterMenu;
 window.filterGallery = filterGallery;
 window.toggleFaq = toggleFaq;
 window.openLightbox = openLightbox;
+window.openVideoLightbox = openVideoLightbox;
 window.closeLightbox = closeLightbox;
 window.formSuccess = formSuccess;

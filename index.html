@@ -558,8 +558,10 @@
                 >Order Now →</a
               >
               <a
-                href="https://wa.me/2340000000000"
+                href="https://wa.me/2348054480077"
                 class="btn"
+                target="_blank"
+                rel="noopener"
                 style="
                   background: rgba(255, 255, 255, 0.15);
                   color: var(--white);
@@ -1348,13 +1350,17 @@
               display: flex;
               gap: 16px;
               flex-wrap: wrap;
-              justify-content: center;
+              justify-content: flex-start;
             "
           >
             <a href="#catering-form" class="btn btn-primary"
               >Request a Quote →</a
             >
-            <a href="https://wa.me/2340000000000" class="btn btn-outline"
+            <a
+              href="https://wa.me/2348054480077"
+              class="btn btn-outline"
+              target="_blank"
+              rel="noopener"
               >💬 WhatsApp Us</a
             >
           </div>
@@ -1686,8 +1692,72 @@
             <button class="filter-btn" onclick="filterGallery('events', this)">
               Events
             </button>
+            <button class="filter-btn" onclick="filterGallery('videos', this)">
+              🎥 Videos
+            </button>
           </div>
           <div class="gallery-grid" id="gallery-grid">
+            <!-- Video 1: Ice Cream Creations -->
+            <div
+              class="gallery-item gallery-video-item"
+              data-cat="videos"
+              data-video="https://assets.mixkit.co/videos/preview/mixkit-scoop-of-delicious-strawberry-ice-cream-43555-large.mp4"
+              data-title="Artisan Ice Cream Crafting"
+              onclick="openVideoLightbox(this)"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&q=80"
+                alt="Ice Cream Crafting Video"
+                loading="lazy"
+              />
+              <div class="video-play-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Reel</span>
+              </div>
+              <div class="gallery-overlay"><span class="play-icon">▶</span></div>
+            </div>
+
+            <!-- Video 2: Barbecue & Grilling -->
+            <div
+              class="gallery-item gallery-video-item"
+              data-cat="videos"
+              data-video="https://assets.mixkit.co/videos/preview/mixkit-chef-cooking-meat-in-a-pan-43093-large.mp4"
+              data-title="Hot Charcoal Grill & Barbecue"
+              onclick="openVideoLightbox(this)"
+            >
+              <img
+                src="/src/assets/images/grilled_barbecue_1789881295743.jpg"
+                alt="Uncle K Charcoal Grill Video"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+              <div class="video-play-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Reel</span>
+              </div>
+              <div class="gallery-overlay"><span class="play-icon">▶</span></div>
+            </div>
+
+            <!-- Video 3: Mocktails & Drinks Mixing -->
+            <div
+              class="gallery-item gallery-video-item"
+              data-cat="videos"
+              data-video="https://assets.mixkit.co/videos/preview/mixkit-pouring-orange-juice-into-a-glass-43538-large.mp4"
+              data-title="Fresh Juice & Cocktail Mixing"
+              onclick="openVideoLightbox(this)"
+            >
+              <img
+                src="/src/assets/images/tropical_mocktail_1789881422828.jpg"
+                alt="Drinks Mixing Video"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+              <div class="video-play-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Reel</span>
+              </div>
+              <div class="gallery-overlay"><span class="play-icon">▶</span></div>
+            </div>
             <div
               class="gallery-item"
               data-cat="food"
@@ -1875,14 +1945,14 @@
               <div class="contact-item">
                 <div class="contact-icon">📞</div>
                 <div>
-                  <p class="contact-label">Phone</p>
+                  <p class="contact-label">Phone & WhatsApp</p>
                   <p class="contact-value">
-                    <a href="tel:+2340000000000">+234 000 000 0000</a>
+                    <a href="tel:08054480077">08054480077</a>
                   </p>
                 </div>
               </div>
               <a
-                href="https://wa.me/2340000000000"
+                href="https://wa.me/2348054480077"
                 class="whatsapp-btn"
                 target="_blank"
                 rel="noopener"
@@ -1908,8 +1978,8 @@
                 <div>
                   <p class="contact-label">Email</p>
                   <p class="contact-value">
-                    <a href="mailto:hello@unclekconfectionary.com"
-                      >hello@unclekconfectionary.com</a
+                    <a href="mailto:kennyosunbunmi@gmail.com"
+                      >kennyosunbunmi@gmail.com</a
                     >
                   </p>
                 </div>
@@ -1917,9 +1987,20 @@
               <div class="contact-item">
                 <div class="contact-icon">📍</div>
                 <div>
-                  <p class="contact-label">Address</p>
-                  <p class="contact-value">
-                    Uncle K Confectionary,<br />Lagos, Nigeria
+                  <p class="contact-label">Locations</p>
+                  <p class="contact-value" style="line-height: 1.6">
+                    <strong>Ogun State:</strong> Ilaro<br />
+                    <strong>Lagos State:</strong> Abule Egba
+                  </p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div>
+                  <p class="contact-label">Social Media</p>
+                  <p class="contact-value" style="line-height: 1.6">
+                    <strong>Instagram:</strong> <a href="https://instagram.com/Uncle_kspot" target="_blank" rel="noopener">@Uncle_kspot</a><br />
+                    <strong>TikTok:</strong> <a href="https://tiktok.com/@ice_creamboi0" target="_blank" rel="noopener">@ice_creamboi0</a>
                   </p>
                 </div>
               </div>
@@ -2187,21 +2268,23 @@
           <div class="footer-col">
             <h4>Contact</h4>
             <ul>
-              <li><a href="tel:+2340000000000">+234 000 000 0000</a></li>
+              <li><a href="tel:08054480077">08054480077</a></li>
               <li>
-                <a href="mailto:hello@unclekconfectionary.com"
-                  >hello@unclekconfectionary.com</a
+                <a href="mailto:kennyosunbunmi@gmail.com"
+                  >kennyosunbunmi@gmail.com</a
                 >
               </li>
-              <li><a href="https://wa.me/2340000000000">WhatsApp Us</a></li>
+              <li><a href="https://wa.me/2348054480077" target="_blank" rel="noopener">WhatsApp Us</a></li>
               <li
                 style="
-                  color: rgba(255, 255, 255, 0.4);
-                  font-size: 14px;
+                  color: rgba(255, 255, 255, 0.65);
+                  font-size: 13px;
                   margin-top: 8px;
+                  line-height: 1.5;
                 "
               >
-                Lagos, Nigeria
+                📍 Ogun: Ilaro<br />
+                📍 Lagos: Abule Egba
               </li>
             </ul>
           </div>
@@ -2209,7 +2292,7 @@
         <div class="footer-bottom">
           <p>© 2025 Uncle K Confectionary. All rights reserved.</p>
           <div class="social-links">
-            <a href="#" class="social-btn" aria-label="Instagram">
+            <a href="https://instagram.com/Uncle_kspot" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram @Uncle_kspot">
               <svg
                 width="16"
                 height="16"
@@ -2230,33 +2313,7 @@
                 />
               </svg>
             </a>
-            <a href="#" class="social-btn" aria-label="Facebook">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
-                />
-              </svg>
-            </a>
-            <a href="#" class="social-btn" aria-label="Twitter / X">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                />
-              </svg>
-            </a>
-            <a href="#" class="social-btn" aria-label="TikTok">
+            <a href="https://tiktok.com/@ice_creamboi0" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok @ice_creamboi0">
               <svg
                 width="16"
                 height="16"
@@ -2274,16 +2331,25 @@
       </div>
     </footer>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+    <!-- Lightbox (Images & Videos) -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Media viewer">
       <button
         class="lightbox-close"
         onclick="closeLightbox()"
-        aria-label="Close image viewer"
+        aria-label="Close media viewer"
       >
         ✕
       </button>
-      <img id="lightbox-img" src="" alt="Gallery image" />
+      <div class="lightbox-content-wrap">
+        <img id="lightbox-img" src="" alt="Gallery image" style="display: none;" />
+        <div id="lightbox-video-container" style="display: none; width: 100%; max-width: 820px; text-align: center;">
+          <video id="lightbox-video" controls playsinline preload="metadata" style="width: 100%; max-height: 80vh; border-radius: var(--radius); background: #000; box-shadow: 0 10px 40px rgba(0,0,0,0.6);">
+            <source src="" type="video/mp4" />
+            Your browser does not support HTML video.
+          </video>
+          <div id="lightbox-video-caption" style="color: var(--white); font-size: 16px; font-weight: 600; margin-top: 14px; font-family: var(--font-display);"></div>
+        </div>
+      </div>
     </div>
 
     <!-- Floating Cart Trigger Button -->

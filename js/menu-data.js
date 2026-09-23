@@ -1,25 +1,26 @@
-// Uncle K Confectionary - Menu Items Data
+// Uncle K Confectionary - Complete Official Menu Items Data
+// Updated with Khenny's official WhatsApp price list
 export const MENU_ITEMS = [
-  // Fast Food
+  // ─── FAST FOOD & GRILL ───
   {
     id: "shawarma",
-    name: "Shawarma",
+    name: "Shawarma Double Sausage",
     category: "fastfood",
-    price: 3500,
-    priceDisplay: "₦3,500",
-    desc: "Seasoned chicken or beef with fresh veggies, pickled cucumbers, and garlic cream sauce wrapped in warm pita bread.",
+    price: 3000,
+    priceDisplay: "₦3,000",
+    desc: "Signature wrap loaded with spiced chicken/beef, double juicy sausages, cabbage, carrots, and rich creamy house garlic sauce.",
     img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500&q=80",
     badge: "Best Seller",
     options: {
       protein: [
-        { label: "Grilled Chicken", extra: 0, default: true },
-        { label: "Spiced Beef", extra: 300 },
-        { label: "Double Protein (Chicken & Beef)", extra: 1200 }
+        { label: "Spiced Chicken (Double Sausage)", extra: 0, default: true },
+        { label: "Seasoned Beef (Double Sausage)", extra: 300 },
+        { label: "Double Protein Mix (Chicken + Beef)", extra: 1000 }
       ],
       spice: [
-        { label: "Mild / No Chili", extra: 0 },
         { label: "Medium Pepper", extra: 0, default: true },
-        { label: "Extra Spicy (Naija Hot)", extra: 0 }
+        { label: "Mild / No Pepper", extra: 0 },
+        { label: "Extra Spicy (Hot Naija Pepper)", extra: 0 }
       ],
       addons: [
         { label: "Extra Creamy Garlic Sauce", extra: 400 },
@@ -30,71 +31,57 @@ export const MENU_ITEMS = [
   },
   {
     id: "chicken-chips",
-    name: "Chicken & Chips",
+    name: "Crispy Chicken & Chips",
     category: "fastfood",
-    price: 4500,
-    priceDisplay: "₦4,500",
-    desc: "Crispy golden fried chicken drumsticks & wings served with hot seasoned french fries and signature dip.",
+    price: 5500,
+    priceDisplay: "₦5,500",
+    desc: "Crispy, deep golden fried seasoned chicken served with hot salted french fries and chef's signature dipping sauce.",
     img: "/src/assets/images/crispy_chicken_chips_1789881396797.jpg",
     badge: "Customer Fave",
     options: {
-      portion: [
-        { label: "2 Pcs Crispy Chicken + Fries", extra: 0, default: true },
-        { label: "3 Pcs Crispy Chicken + Fries", extra: 1500 },
-        { label: "Jumbo Bucket (5 Pcs + Large Fries)", extra: 3800 }
-      ],
       flavor: [
-        { label: "Classic Golden Crunch", extra: 0, default: true },
-        { label: "Spicy Peppered Glaze", extra: 300 },
+        { label: "Classic Golden Crispy", extra: 0, default: true },
+        { label: "Peppered Glaze", extra: 300 },
         { label: "Smoky BBQ Glaze", extra: 400 }
       ],
       addons: [
         { label: "Extra French Fries", extra: 1200 },
         { label: "Creamy Coleslaw", extra: 800 },
-        { label: "Sweet Chili Dip", extra: 300 }
+        { label: "Extra Dip", extra: 300 }
       ]
     }
   },
   {
     id: "stir-fried-pasta",
-    name: "Stir-Fried Pasta",
+    name: "Stir-Fried Pasta with Chicken",
     category: "fastfood",
-    price: 4000,
-    priceDisplay: "₦4,000",
-    desc: "Wok-tossed spaghetti pasta with crisp bell peppers, spring onions, diced protein, and aromatic herb stir-fry sauce.",
+    price: 6000,
+    priceDisplay: "₦6,000",
+    desc: "Wok-tossed spaghetti pasta with succulent diced chicken, bell peppers, carrots, sweet corn, and aromatic savory herbs.",
     img: "/src/assets/images/stir_fried_pasta_1789881329202.jpg",
+    badge: "Chef Special",
     options: {
-      protein: [
-        { label: "Diced Chicken", extra: 0, default: true },
-        { label: "Spiced Beef Strips", extra: 500 },
-        { label: "Jumbo Shrimps & Chicken", extra: 1800 }
-      ],
       spice: [
         { label: "Medium Spicy", extra: 0, default: true },
-        { label: "Extra Hot", extra: 0 },
-        { label: "Mild", extra: 0 }
+        { label: "Mild", extra: 0 },
+        { label: "Extra Hot", extra: 0 }
       ],
       addons: [
-        { label: "Sweet Corn & Carrots", extra: 400 },
-        { label: "Extra Fried Plantain (Dodo)", extra: 1000 }
+        { label: "Extra Fried Plantain (Dodo)", extra: 1000 },
+        { label: "Extra Spiced Sausage", extra: 500 }
       ]
     }
   },
   {
     id: "stir-fried-noodles",
-    name: "Stir-Fried Noodles",
+    name: "Stir-Fried Noodles with Chicken",
     category: "fastfood",
-    price: 3200,
-    priceDisplay: "₦3,200",
-    desc: "Perfect wok-tossed Indomie-style noodles with crisp vegetables, scrambled eggs, and diced seasoned sausage.",
+    price: 5500,
+    priceDisplay: "₦5,500",
+    desc: "Wok-seared Indomie-style noodles loaded with tender seasoned chicken, scrambled eggs, mixed veggies, and signature spices.",
     img: "/src/assets/images/stir_fried_noodles_1789881459492.jpg",
     badge: "Chef's Choice",
     options: {
-      protein: [
-        { label: "Boiled Egg & Fried Egg", extra: 0, default: true },
-        { label: "Crispy Fried Chicken Cutlet", extra: 1500 },
-        { label: "Sausage & Gizzard Mix", extra: 1200 }
-      ],
       spice: [
         { label: "Naija Pepper Level", extra: 0, default: true },
         { label: "Mild", extra: 0 },
@@ -102,111 +89,8 @@ export const MENU_ITEMS = [
       ],
       addons: [
         { label: "Fried Plantain (Dodo)", extra: 1000 },
+        { label: "Boiled Egg", extra: 400 },
         { label: "Extra Sausage", extra: 500 }
-      ]
-    }
-  },
-  {
-    id: "popcorn",
-    name: "Popcorn",
-    category: "fastfood",
-    price: 1500,
-    priceDisplay: "₦1,500",
-    desc: "Light, fluffy gourmet popcorn with rich butter and toasted sweetness. Freshly popped in house.",
-    img: "/src/assets/images/gourmet_popcorn_1789881279845.jpg",
-    options: {
-      size: [
-        { label: "Regular Tub", extra: 0, default: true },
-        { label: "Large Cinema Tub", extra: 1000 }
-      ],
-      flavor: [
-        { label: "Sweet Butter", extra: 0, default: true },
-        { label: "Caramel Glazed", extra: 500 },
-        { label: "Salt & Butter Mix", extra: 0 }
-      ]
-    }
-  },
-  {
-    id: "barbecue",
-    name: "Barbecue",
-    category: "fastfood",
-    price: 5000,
-    priceDisplay: "₦5,000",
-    desc: "Slow charcoal-grilled chicken cuts or beef skewers marinated in our signature spicy suya glaze with sliced onions.",
-    img: "/src/assets/images/grilled_barbecue_1789881295743.jpg",
-    badge: "Hot Grill",
-    options: {
-      meat: [
-        { label: "BBQ Quarter Chicken", extra: 0, default: true },
-        { label: "BBQ Full Chicken", extra: 4500 },
-        { label: "Charcoal Beef Skewers (Suya)", extra: 500 }
-      ],
-      spice: [
-        { label: "Spicy Pepper Sauce", extra: 0, default: true },
-        { label: "Sweet BBQ Glaze", extra: 0 }
-      ],
-      addons: [
-        { label: "Portion of Roasted Potatoes", extra: 1200 },
-        { label: "Side of Fried Plantain", extra: 1000 }
-      ]
-    }
-  },
-  {
-    id: "toast-bread",
-    name: "Toast Bread",
-    category: "fastfood",
-    price: 2200,
-    priceDisplay: "₦2,200",
-    desc: "Thick golden toast bread with savory egg filling, melted cheese, and fresh veggies.",
-    img: "/src/assets/images/golden_toast_bread_1789881435372.jpg",
-    options: {
-      filling: [
-        { label: "Classic Egg & Veggies", extra: 0, default: true },
-        { label: "Egg, Cheese & Corned Beef", extra: 800 },
-        { label: "Club Toast (Triple Decker)", extra: 1200 }
-      ],
-      addons: [
-        { label: "Extra Cheddar Slice", extra: 400 }
-      ]
-    }
-  },
-  {
-    id: "sandwiches",
-    name: "Sandwiches",
-    category: "fastfood",
-    price: 2800,
-    priceDisplay: "₦2,800",
-    desc: "Loaded artisan sandwich with fresh lettuce, sliced tomatoes, grilled chicken shreds, and tangy mayo cream.",
-    img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=500&q=80",
-    options: {
-      filling: [
-        { label: "Shredded Chicken Mayo", extra: 0, default: true },
-        { label: "Tuna & Sweetcorn", extra: 400 },
-        { label: "Egg & Smoked Beef", extra: 600 }
-      ],
-      bread: [
-        { label: "Brioche Sub", extra: 0, default: true },
-        { label: "Toasted Wheat Bread", extra: 0 }
-      ]
-    }
-  },
-  {
-    id: "pancakes",
-    name: "Pancakes",
-    category: "fastfood",
-    price: 2500,
-    priceDisplay: "₦2,500",
-    desc: "Fluffy stacked golden pancakes drizzled with maple syrup, whipped butter, and fresh berries.",
-    img: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80",
-    options: {
-      stack: [
-        { label: "Stack of 3 Fluffy Pancakes", extra: 0, default: true },
-        { label: "Stack of 5 Jumbo Pancakes", extra: 1200 }
-      ],
-      toppings: [
-        { label: "Maple Syrup & Butter", extra: 0, default: true },
-        { label: "Chocolate Fudge & Sprinkles", extra: 500 },
-        { label: "Fresh Banana & Caramel", extra: 600 }
       ]
     }
   },
@@ -214,68 +98,232 @@ export const MENU_ITEMS = [
     id: "cheesesteak",
     name: "Cheesesteak",
     category: "fastfood",
-    price: 4800,
-    priceDisplay: "₦4,800",
-    desc: "Thinly sliced grilled beef with melted provolone cheese, sautéed onions, and sweet peppers on a toasted hoagie roll.",
+    price: 6000,
+    priceDisplay: "₦6,000",
+    desc: "Tender thinly shaved steak grilled with sautéed onions and sweet bell peppers, smothered in melted gooey cheese on a toasted artisan roll.",
     img: "/src/assets/images/philly_cheesesteak_1789881308604.jpg",
     options: {
       cheese: [
-        { label: "Classic Provolone Melt", extra: 0, default: true },
+        { label: "Classic Melted Cheese", extra: 0, default: true },
         { label: "Double Cheese Whiz", extra: 600 }
       ],
       addons: [
-        { label: "Caramelized Mushrooms", extra: 500 },
-        { label: "Jalapeño Peppers", extra: 300 }
+        { label: "Caramelized Onions & Mushrooms", extra: 500 },
+        { label: "Spicy Jalapeños", extra: 300 }
       ]
     }
   },
   {
     id: "burgers",
-    name: "Burgers",
+    name: "Burger",
     category: "fastfood",
-    price: 4200,
-    priceDisplay: "₦4,200",
-    desc: "Juicy smash-style beef or chicken burger with melted cheese, lettuce, tomatoes, pickles, and signature house burger sauce on a brioche bun.",
+    price: 5000,
+    priceDisplay: "₦5,000",
+    desc: "Juicy handcrafted beef or chicken patty stacked with melted cheddar cheese, fresh lettuce, sliced tomatoes, and house sauce on a toasted brioche bun.",
     img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80",
     badge: "Top Pick",
     options: {
       patty: [
-        { label: "Single Smash Beef Patty", extra: 0, default: true },
-        { label: "Crispy Buttermilk Chicken Breast", extra: 300 },
-        { label: "Double Patty Beast (Double Beef)", extra: 1800 }
+        { label: "Juicy Beef Burger", extra: 0, default: true },
+        { label: "Crispy Chicken Burger", extra: 0 },
+        { label: "Double Beef Patty Beast", extra: 2000 }
       ],
       addons: [
         { label: "Extra Cheddar Slice", extra: 500 },
-        { label: "Crispy Bacon / Smoked Beef", extra: 800 },
-        { label: "Side of Fries", extra: 1000 }
+        { label: "Side of Hot French Fries", extra: 1200 },
+        { label: "Fried Egg Topping", extra: 400 }
+      ]
+    }
+  },
+  {
+    id: "club-sandwich",
+    name: "Club Sandwich",
+    category: "fastfood",
+    price: 1500,
+    priceDisplay: "₦1,500",
+    desc: "Multi-layered toasted sandwich with shredded chicken, boiled egg slices, crisp cucumber, lettuce, and flavorful tangy dressing.",
+    img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=500&q=80",
+    options: {
+      toast: [
+        { label: "Toasted Golden White", extra: 0, default: true },
+        { label: "Toasted Wheat Bread", extra: 0 }
+      ],
+      addons: [
+        { label: "Extra Egg & Mayo Layer", extra: 400 },
+        { label: "Cheddar Cheese Slice", extra: 400 }
+      ]
+    }
+  },
+  {
+    id: "toast-bread",
+    name: "Toast Bread",
+    category: "fastfood",
+    price: 1200,
+    priceDisplay: "₦1,200",
+    desc: "Golden toasted artisan bread with buttery crisp crust, savory seasoned egg filling, and fresh vegetables.",
+    img: "/src/assets/images/golden_toast_bread_1789881435372.jpg",
+    options: {
+      filling: [
+        { label: "Classic Seasoned Egg & Veggies", extra: 0, default: true },
+        { label: "Egg & Melted Cheese", extra: 400 },
+        { label: "Egg, Corned Beef & Cheese", extra: 800 }
+      ]
+    }
+  },
+  {
+    id: "pancakes",
+    name: "Pancakes",
+    category: "fastfood",
+    price: 5000,
+    priceDisplay: "₦5,000",
+    desc: "Stack of thick, golden, fluffy pancakes served hot with rich maple syrup, whipped cream butter, and sweet fruit toppings.",
+    img: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80",
+    options: {
+      toppings: [
+        { label: "Maple Syrup & Sweet Butter", extra: 0, default: true },
+        { label: "Chocolate Drizzle & Sprinkles", extra: 500 },
+        { label: "Honey & Banana Slices", extra: 500 }
+      ]
+    }
+  },
+  {
+    id: "grilled-chicken",
+    name: "Grilled Chicken",
+    category: "fastfood",
+    price: 4000,
+    priceDisplay: "₦4,000",
+    desc: "Flame-grilled chicken steeped in Uncle K's secret barbecue pepper marinade, juicy inside with a smoky char.",
+    img: "/src/assets/images/grilled_barbecue_1789881295743.jpg",
+    badge: "Hot Grill",
+    options: {
+      flavor: [
+        { label: "Spicy Pepper Sauce", extra: 0, default: true },
+        { label: "Sweet Smoky BBQ Sauce", extra: 0 }
+      ],
+      addons: [
+        { label: "Side of Crispy Fries", extra: 1200 },
+        { label: "Side of Fried Plantain (Dodo)", extra: 1000 }
+      ]
+    }
+  },
+  {
+    id: "catfish-bbq",
+    name: "Catfish Barbecue & Fries",
+    category: "fastfood",
+    price: 10000,
+    priceDisplay: "₦10,000",
+    desc: "Whole fresh Point & Kill Catfish slow-roasted on charcoal grill, richly basted with authentic spicy pepper sauce, served with seasoned hot fries.",
+    img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80",
+    badge: "Barbecue Feast",
+    options: {
+      spice: [
+        { label: "Naija Spicy Pepper Glaze", extra: 0, default: true },
+        { label: "Mild Pepper Blend", extra: 0 },
+        { label: "Extra Hot (Pepper Soup style heat)", extra: 0 }
+      ],
+      side: [
+        { label: "Golden French Fries", extra: 0, default: true },
+        { label: "Roasted Irish Potatoes", extra: 0 },
+        { label: "Fried Sweet Plantain (Dodo)", extra: 300 }
+      ]
+    }
+  },
+  {
+    id: "croaker-bbq",
+    name: "Croaker Fish Barbecue & Fries",
+    category: "fastfood",
+    price: 12000,
+    priceDisplay: "₦12,000",
+    desc: "Jumbo ocean Croaker fish grilled to succulent perfection over coals, coated in savory aromatic chili glaze and served with a mountain of fries.",
+    img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500&q=80",
+    badge: "Premium Grill",
+    options: {
+      spice: [
+        { label: "Chef's Signature Fish Pepper Sauce", extra: 0, default: true },
+        { label: "Mild Garlic Herb Glaze", extra: 0 }
+      ],
+      side: [
+        { label: "Golden French Fries", extra: 0, default: true },
+        { label: "Fried Plantain (Dodo)", extra: 300 },
+        { label: "Fries & Dodo Combo", extra: 800 }
+      ]
+    }
+  },
+  {
+    id: "small-chops",
+    name: "Small Chops Platter",
+    category: "fastfood",
+    price: 10000,
+    priceDisplay: "₦10,000",
+    desc: "Party-size platter of crispy spring rolls, savory samosas, spicy peppered gizzard, golden puff puff, and mini sausages with sweet chili dip.",
+    img: "https://images.unsplash.com/photo-1541529086526-db283c563270?w=500&q=80",
+    badge: "Party Platter",
+    options: {
+      spice: [
+        { label: "Sweet Chili & Mild Pepper", extra: 0, default: true },
+        { label: "Extra Spicy Pepper Sauce", extra: 0 }
+      ]
+    }
+  },
+  {
+    id: "popcorn",
+    name: "Popcorn",
+    category: "fastfood",
+    price: 500,
+    priceDisplay: "₦500",
+    desc: "Crisp, airy, golden gourmet popcorn popped fresh in sweet butter. The ultimate snack for anytime munching.",
+    img: "/src/assets/images/gourmet_popcorn_1789881279845.jpg",
+    options: {
+      flavor: [
+        { label: "Sweet Butter Popcorn", extra: 0, default: true },
+        { label: "Caramel Glaze", extra: 200 }
       ]
     }
   },
 
-  // Desserts
+  // ─── DESSERTS & SWEET TREATS ───
   {
     id: "ice-cream",
     name: "Ice Cream",
     category: "desserts",
-    price: 2000,
-    priceDisplay: "₦2,000",
-    desc: "Premium creamy scoops in classic vanilla, Belgian chocolate, strawberry, and seasonal artisanal swirls.",
+    price: 1000,
+    priceDisplay: "₦1,000",
+    desc: "Silky, creamy ice cream scoops in rich vanilla, strawberry, and chocolate flavors.",
     img: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=500&q=80",
     options: {
-      scoops: [
-        { label: "2 Scoops Cup", extra: 0, default: true },
-        { label: "3 Scoops Waffle Cone", extra: 900 },
-        { label: "Take-Home Pint (500ml)", extra: 2800 }
+      size: [
+        { label: "Regular Cup (₦1,000)", extra: 0, default: true },
+        { label: "Big Cup (₦3,000)", extra: 2000 }
       ],
       flavor: [
-        { label: "Madagascar Vanilla & Belgian Chocolate", extra: 0, default: true },
-        { label: "Strawberry Swirl & Vanilla", extra: 0 },
+        { label: "Madagascar Vanilla & Chocolate", extra: 0, default: true },
+        { label: "Strawberry Swirl", extra: 0 },
         { label: "Cookies & Cream", extra: 200 }
       ],
       toppings: [
-        { label: "Chocolate Fudge Drizzle", extra: 300 },
-        { label: "Crushed Roasted Peanuts", extra: 200 },
-        { label: "Rainbow Sprinkles", extra: 200 }
+        { label: "Chocolate Syrup Drizzle", extra: 200 },
+        { label: "Rainbow Sprinkles", extra: 100 }
+      ]
+    }
+  },
+  {
+    id: "ice-cream-big",
+    name: "Ice Cream Big Cup",
+    category: "desserts",
+    price: 3000,
+    priceDisplay: "₦3,000",
+    desc: "Generous jumbo cup packed with multiple rich scoops of artisan ice cream, topped with decadent syrup and sprinkles.",
+    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=80",
+    badge: "Big Cup",
+    options: {
+      flavor: [
+        { label: "Vanilla, Chocolate & Strawberry Trio", extra: 0, default: true },
+        { label: "Double Chocolate & Oreo Crunch", extra: 0 },
+        { label: "Caramel Vanilla Swirl", extra: 0 }
+      ],
+      toppings: [
+        { label: "Chocolate Drizzle & Peanuts", extra: 300 },
+        { label: "Caramel & Waffle Crisp", extra: 300 }
       ]
     }
   },
@@ -283,69 +331,38 @@ export const MENU_ITEMS = [
     id: "fruit-parfait",
     name: "Fruit Parfait",
     category: "desserts",
-    price: 3000,
-    priceDisplay: "₦3,000",
-    desc: "Layers of velvety Greek yogurt, freshly cut seasonal fruits (grapes, apples, kiwi), honey drizzle, and crunchy toasted granola.",
+    price: 4500,
+    priceDisplay: "₦4,500",
+    desc: "Tall cup layered with velvety Greek yogurt, freshly cut grapes, apples, bananas, kiwi, toasted honey granola, and chia seeds.",
     img: "/src/assets/images/fresh_fruit_parfait_1789881447883.jpg",
     badge: "Healthy Fave",
     options: {
-      size: [
-        { label: "Standard Parfait Glass (350ml)", extra: 0, default: true },
-        { label: "Jumbo Healthy Tub (500ml)", extra: 1200 }
-      ],
-      base: [
-        { label: "Sweet Vanilla Greek Yogurt", extra: 0, default: true },
-        { label: "Unsweetened Plain Yogurt", extra: 0 }
+      yogurt: [
+        { label: "Sweetened Vanilla Greek Yogurt", extra: 0, default: true },
+        { label: "Unsweetened Plain Greek Yogurt", extra: 0 }
       ],
       addons: [
-        { label: "Extra Granola & Chia Seeds", extra: 400 },
-        { label: "Extra Drizzle of Pure Honey", extra: 300 }
+        { label: "Extra Granola Crunch", extra: 300 },
+        { label: "Extra Drizzle of Pure Honey", extra: 200 }
       ]
     }
   },
 
-  // Drinks
+  // ─── DRINKS, SMOOTHIES & REFRESHMENTS ───
   {
-    id: "slushy",
-    name: "Slushy",
+    id: "zobo",
+    name: "Zobo Drink",
     category: "drinks",
-    price: 1800,
-    priceDisplay: "₦1,800",
-    desc: "Ice-cold blended slushy in refreshing tropical flavours — perfect thirst-quencher for hot sunny afternoons.",
-    img: "/src/assets/images/slushy_drink_1789881409297.jpg",
+    price: 1000,
+    priceDisplay: "₦1,000",
+    desc: "Chilled natural hibiscus blossom brew steeped with spicy organic ginger, aromatic cloves, and sweet pineapple nectar.",
+    img: "/src/assets/images/zobo_hibiscus_drink_1789881341759.jpg",
+    badge: "Heritage Drink",
     options: {
       flavor: [
-        { label: "Blue Raspberry & Lemon", extra: 0, default: true },
-        { label: "Strawberry Passion", extra: 0 },
-        { label: "Green Apple & Kiwi", extra: 0 },
-        { label: "Dual Twist (Mix of 2)", extra: 200 }
-      ],
-      size: [
-        { label: "Regular (400ml)", extra: 0, default: true },
-        { label: "Large (600ml)", extra: 600 }
-      ]
-    }
-  },
-  {
-    id: "smoothies",
-    name: "Smoothies",
-    category: "drinks",
-    price: 2500,
-    priceDisplay: "₦2,500",
-    desc: "100% natural pure blended fruits (mango, banana, pineapple, strawberry) without artificial preservatives or sugars.",
-    img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&q=80",
-    options: {
-      blend: [
-        { label: "Tropical Sunshine (Mango, Banana, Pineapple)", extra: 0, default: true },
-        { label: "Berry Blast (Strawberry, Blueberry, Apple)", extra: 300 },
-        { label: "Green Detox (Avocado, Spinach, Apple, Lime)", extra: 400 }
-      ],
-      size: [
-        { label: "Standard Bottle (500ml)", extra: 0, default: true },
-        { label: "Jumbo Bottle (750ml)", extra: 1000 }
-      ],
-      addons: [
-        { label: "Add Protein Powder / Chia", extra: 600 }
+        { label: "Pineapple & Ginger Infused", extra: 0, default: true },
+        { label: "Extra Ginger Kick", extra: 0 },
+        { label: "Pure Low-Sugar Hibiscus", extra: 0 }
       ]
     }
   },
@@ -353,40 +370,31 @@ export const MENU_ITEMS = [
     id: "chapman",
     name: "Chapman",
     category: "drinks",
-    price: 2000,
-    priceDisplay: "₦2,000",
-    desc: "Nigeria's authentic iconic mocktail — fruity, sparkling, subtly spiced with aromatic bitters, garnished with fresh cucumber and citrus slices.",
+    price: 2500,
+    priceDisplay: "₦2,500",
+    desc: "Nigeria's iconic party cooler: bubbly sparkling citrus blend with Angostura-style bitters, freshly sliced cucumbers, lemons, and oranges.",
     img: "/src/assets/images/chapman_drink_1789881319818.jpg",
     badge: "Iconic Drink",
     options: {
-      size: [
-        { label: "Classic Tall Glass (450ml)", extra: 0, default: true },
-        { label: "Party Pitcher / Jumbo (750ml)", extra: 1200 }
-      ],
       style: [
-        { label: "Traditional Bitters & Citrus", extra: 0, default: true },
-        { label: "Extra Sweet & Extra Fruity", extra: 0 }
+        { label: "Classic Bitters & Citrus Garnish", extra: 0, default: true },
+        { label: "Extra Sweet Tropical Style", extra: 0 }
       ]
     }
   },
   {
-    id: "zobo",
-    name: "Zobo",
+    id: "smoothies",
+    name: "Smoothie",
     category: "drinks",
-    price: 1200,
-    priceDisplay: "₦1,200",
-    desc: "Steeped deep-ruby hibiscus petals infused with crushed organic ginger, clove, cloves, pineapple peel, and natural sweet notes.",
-    img: "/src/assets/images/zobo_hibiscus_drink_1789881341759.jpg",
-    badge: "Heritage Drink",
+    price: 3500,
+    priceDisplay: "₦3,500",
+    desc: "Thick, 100% freshly blended tropical whole fruits (mango, banana, pineapple, strawberries) without artificial sweeteners.",
+    img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&q=80",
     options: {
-      style: [
-        { label: "Ginger & Pineapple Infusion (Sweetened)", extra: 0, default: true },
-        { label: "Unsweetened Pure Herbal Hibiscus", extra: 0 },
-        { label: "Extra Ginger Punch", extra: 0 }
-      ],
-      size: [
-        { label: "Chilled 500ml Bottle", extra: 0, default: true },
-        { label: "Family Size 1 Litre Bottle", extra: 900 }
+      blend: [
+        { label: "Tropical Blend (Mango, Banana, Pineapple)", extra: 0, default: true },
+        { label: "Berry Delight (Strawberry, Apple, Banana)", extra: 0 },
+        { label: "Green Energy (Avocado, Apple, Spinach)", extra: 200 }
       ]
     }
   },
@@ -394,14 +402,14 @@ export const MENU_ITEMS = [
     id: "cocktails",
     name: "Cocktails",
     category: "drinks",
-    price: 4500,
-    priceDisplay: "₦4,500",
-    desc: "Masterfully mixed craft cocktails with premium spirits, fresh citrus juices, aromatic syrups, and stylish garnish.",
+    price: 5000,
+    priceDisplay: "₦5,000",
+    desc: "Expertly mixed craft cocktail with premium spirits, fresh lime, mint, and balanced syrups shaken ice-cold.",
     img: "https://images.unsplash.com/photo-1609951651556-5334e2706168?w=500&q=80",
     options: {
-      mix: [
+      variety: [
         { label: "Mojito (Rum, Mint, Lime, Soda)", extra: 0, default: true },
-        { label: "Lagos Sunset (Gin, Campari, Orange)", extra: 500 },
+        { label: "Lagos Sunset (Gin & Tropical Citrus)", extra: 0 },
         { label: "Long Island Iced Tea", extra: 1000 }
       ]
     }
@@ -410,15 +418,15 @@ export const MENU_ITEMS = [
     id: "mocktails",
     name: "Mocktails",
     category: "drinks",
-    price: 2800,
-    priceDisplay: "₦2,800",
-    desc: "Vibrant alcohol-free craft beverages combining sparkling mineral water, tropical purées, fresh herbs, and citrus garnishes.",
+    price: 6000,
+    priceDisplay: "₦6,000",
+    desc: "Exquisite alcohol-free craft cooler with sparkling botanicals, fresh tropical fruit purées, crushed mint, and citrus twists.",
     img: "/src/assets/images/tropical_mocktail_1789881422828.jpg",
     options: {
-      mix: [
-        { label: "Virgin Virgin Mojito (Mint, Lime, Soda)", extra: 0, default: true },
-        { label: "Passionfruit & Mango Spritz", extra: 200 },
-        { label: "Watermelon Mint Refresher", extra: 200 }
+      flavor: [
+        { label: "Virgin Mojito (Mint & Fresh Lime)", extra: 0, default: true },
+        { label: "Passionfruit & Mango Spritz", extra: 0 },
+        { label: "Watermelon Berry Fizz", extra: 0 }
       ]
     }
   }

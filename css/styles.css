@@ -969,7 +969,7 @@
       #catering-hero {
         padding: 160px 0 80px;
         background: var(--charcoal);
-        text-align: center;
+        text-align: left;
       }
       .catering-services {
         display: grid;
@@ -1129,7 +1129,7 @@
       #gallery-hero {
         padding: 160px 0 80px;
         background: var(--charcoal);
-        text-align: center;
+        text-align: left;
       }
       #gallery-page {
         background: var(--cream);
@@ -1192,12 +1192,50 @@
       .gallery-item:hover .gallery-overlay span {
         opacity: 1;
       }
+      .gallery-video-item {
+        position: relative;
+      }
+      .video-play-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        background: rgba(17, 16, 16, 0.82);
+        color: var(--white);
+        backdrop-filter: blur(8px);
+        padding: 6px 12px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        pointer-events: none;
+      }
+      .video-play-badge svg {
+        color: var(--orange);
+      }
+      .gallery-overlay span.play-icon {
+        width: 54px;
+        height: 54px;
+        background: var(--orange);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        padding-left: 4px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      }
 
       /* ── CONTACT PAGE ── */
       #contact-hero {
         padding: 160px 0 80px;
         background: var(--charcoal);
-        text-align: center;
+        text-align: left;
       }
       #contact-page {
         background: var(--cream);

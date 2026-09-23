@@ -7,7 +7,7 @@
 import { MENU_ITEMS } from "./menu-data.js";
 
 const CART_STORAGE_KEY = "uncle_k_cart_v1";
-const WHATSAPP_PHONE = "2348000000000"; // Uncle K official WhatsApp order line
+const WHATSAPP_PHONE = "2348054480077"; // Uncle K official WhatsApp order line
 
 class CartManager {
   constructor() {
